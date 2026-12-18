@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- Dichiara che il documento usa lo standard HTML5 -->
+<html lang="it">
+<head>
+    <!-- Imposta la codifica dei caratteri per supportare accenti ed emoji -->
+    <meta charset="UTF-8">
+    <!-- Rende la pagina adattabile (responsive) agli schermi di smartphone e tablet -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Titolo mostrato nella scheda del browser -->
+    <title>Cacciatore di Bit - Gioco Educativo</title>
+    <!-- Collega il foglio di stile CSS esterno -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Contenitore principale dell'interfaccia di gioco -->
+    <div class="game-container">
+        <h1>🤖 Cacciatore di Bit</h1>
+        <p>Accendi le lampadine giuste (1) prima che scada il tempo!</p>
+
+        <!-- Barra superiore con statistiche: punteggio, livello/bit e timer -->
+        <div class="stats">
+            <span>Punti: <span id="score">0</span></span>
+            <span>Livello: <span id="level">1</span> (<span id="bit-count">4</span> bit)</span>
+            <span class="timer-box" id="timer-box">⏱️ <span id="timer">30</span>s</span>
+        </div>
+
+        <!-- Sezione che mostra il numero decimale da costruire in binario -->
+        <div class="target-box">
+            Obiettivo:
+            <span class="target-number" id="target-number">0</span>
+        </div>
+
+        <!-- Contenitore vuoto: i pulsanti dei bit vengono creati qui dinamicamente da JavaScript -->
+        <div class="bits-container" id="bits-container"></div>
+
+        <!-- Mostra in tempo reale la somma decimale dei bit attualmente accesi -->
+        <div class="current-sum">
+            La tua somma attuale: <strong id="current-sum">0</strong>
+        </div>
+
+        <!-- Area di testo per feedback (risposta esatta, errore, suggerimento, tempo scaduto) -->
+        <div class="message" id="message"></div>
+
+        <!-- Pulsanti di controllo del gioco -->
+        <div class="actions">
+            <!-- Verifica se la combinazione di bit corrisponde al numero obiettivo -->
+            <button class="action-btn check-btn" id="check-btn" onclick="checkAnswer()">Verifica!</button>
+            <!-- Mostra un suggerimento visivo (nascosto all'inizio, appare dopo 2 errori) -->
+            <button class="action-btn hint-btn" id="hint-btn" onclick="showHint()">💡 Suggerimento</button>
+            <!-- Riavvia la partita (nascosto durante il gioco, appare a tempo scaduto) -->
+            <button class="action-btn restart-btn" id="restart-btn" onclick="restartGame()">🔄 Gioca ancora</button>
+        </div>
+    </div>
+
+    <!-- Collega il file JavaScript alla fine del body così l'HTML è già caricato quando parte lo script -->
+    <script src="script.js"></script>
+</body>
+</html>
